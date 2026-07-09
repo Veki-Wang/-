@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "QD4310.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -43,7 +43,7 @@
 UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
-
+QD4310_t Motor_0 = {.id = 0, .huart = &huart1};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -90,7 +90,11 @@ int main(void)
   MX_GPIO_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  // 上电使能电机
+  QD4310_Enable(&Motor_0);         // 使能电机
+  HAL_Delay(10);
+  QD4310_SetSpeed(&Motor_0, 0.0f); // 设置电机转速为0rpm
+  HAL_Delay(10);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -98,7 +102,16 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    for (int i = 0; i <= 100; i++)
+    {
+        QD4310_SetSpeed(&Motor_0, (float)i);
+        HAL_Delay(50);
+    }
+    for (int i = 100; i >= 0; i--)
+    {
+        QD4310_SetSpeed(&Motor_0, (float)i);
+        HAL_Delay(50);
+    }
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
